@@ -1,0 +1,29 @@
+[package]
+name = "josh-prize-vault"
+version = "0.1.0"
+description = "Immutable 3 x 5 SOL prize vault for JOSH Metaplex Core assets"
+edition = "2021"
+license = "UNLICENSED"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "josh_prize_vault"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = [
+  "anchor-lang/idl-build",
+  "switchboard-on-demand/idl-build",
+]
+
+[dependencies]
+anchor-lang = "0.31.1"
+mpl-core = { version = "=0.10.1", default-features = false }
+switchboard-on-demand = { version = "0.13.0", features = ["anchor"] }
+bytemuck = "1.15.0"
+blake3 = "=1.8.2"
+constant_time_eq = "=0.3.1"

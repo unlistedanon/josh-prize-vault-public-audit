@@ -1,0 +1,8 @@
+/target/
+/node_modules/
+/.anchor/
+/.local-only/
+/.toolchain/
+**/*.keypair.json
+**/id.json
+*.log

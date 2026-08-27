@@ -1,0 +1,16 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+josh_prize_vault = "32dLra2QCP8y82zBg8aC94NdYj21B4AYyL8dShqPZHtu"
+
+[provider]
+cluster = "localnet"
+wallet = "./.local-only/authority.json"
+
+[scripts]
+test = "cargo test --workspace --all-targets"

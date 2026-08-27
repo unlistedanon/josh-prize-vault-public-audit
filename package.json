@@ -1,0 +1,15 @@
+{
+  "name": "josh-prize-vault-v1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated, local-only Anchor program for the JOSH 15 SOL prize vault.",
+  "scripts": {
+    "verify:source": "node scripts/verify-source.mjs",
+    "test:validator": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-validator-tests.ps1"
+  },
+  "devDependencies": {
+    "@coral-xyz/anchor": "0.31.1",
+    "@solana/web3.js": "1.98.4",
+    "@switchboard-xyz/on-demand": "3.10.6"
+  }
+}
