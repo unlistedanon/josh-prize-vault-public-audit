@@ -1,8 +1,25 @@
 # JOSH Prize Vault v1
 
-An isolated, local-only Anchor prototype for the JOSH 15 SOL giveaway. It does
-not modify or deploy the frozen JOSH website, Candy Machine, collection assets,
-production wallets, RPC configuration, or Netlify state.
+## Public review status
+
+This repository is a public review snapshot of JOSH Prize Vault v1.
+It has not been deployed to mainnet.
+
+Production program ID:
+`32dLra2QCP8y82zBg8aC94NdYj21B4AYyL8dShqPZHtu`
+
+Frozen review snapshot:
+`d41b3477c29ea610d00675cba9d9229ed997af2c`
+
+The contract has passed host tests, source-policy checks, and the tracked
+real-validator suite.
+
+Independent review is invited. This repository is not claiming a formal
+third-party audit.
+
+A smaller binary candidate is currently undergoing final review. Any candidate
+intended for deployment will be published with its exact diff and hashes before
+deployment.
 
 ## Frozen v1 policy
 
@@ -24,22 +41,6 @@ production wallets, RPC configuration, or Netlify state.
 - Surplus withdrawals preserve current rent plus every unresolved liability.
 - Terminal vault closure sends remaining vault rent and forced donations to the
   fixed treasury.
-
-## Current verdict
-
-This is a compiling, host-tested prototype, not a mainnet candidate. The Anchor
-program ID is the public placeholder and `Anchor.toml` is localnet-only.
-
-There is also a known external liveness gate: current Switchboard randomness
-initialization creates an address lookup table. The deployed mainnet IDL exposes
-`randomness_close`, which deactivates that table, but does not currently expose
-the SDK's newer post-cooldown `randomness_close_lut` instruction. Until the LUT
-rent can be recovered on the exact deployed Switchboard version, the strict
-"every lamport exits" invariant is unproven and this program stays off mainnet.
-
-Host unit tests prove state/accounting helpers and source-policy checks prove the
-intended instruction surface. They do not replace validator-backed CPI tests or
-an independent security review.
 
 ## Local verification
 
