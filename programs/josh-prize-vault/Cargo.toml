@@ -6,7 +6,7 @@ edition = "2021"
 license = "UNLICENSED"
 
 [lib]
-crate-type = ["cdylib", "lib"]
+crate-type = ["cdylib"]
 name = "josh_prize_vault"
 
 [features]
@@ -14,7 +14,7 @@ no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
 cpi = ["no-entrypoint"]
-default = []
+default = ["no-idl", "no-log-ix-name"]
 idl-build = [
   "anchor-lang/idl-build",
   "switchboard-on-demand/idl-build",
@@ -23,7 +23,7 @@ idl-build = [
 [dependencies]
 anchor-lang = "0.31.1"
 mpl-core = { version = "=0.10.1", default-features = false }
-switchboard-on-demand = { version = "0.13.0", features = ["anchor"] }
+switchboard-on-demand = { version = "0.13.0", default-features = false, features = ["cpi", "solana-v2"] }
 bytemuck = "1.15.0"
 blake3 = "=1.8.2"
 constant_time_eq = "=0.3.1"

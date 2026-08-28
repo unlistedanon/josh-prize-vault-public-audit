@@ -8,7 +8,7 @@ It has not been deployed to mainnet.
 Production program ID:
 `32dLra2QCP8y82zBg8aC94NdYj21B4AYyL8dShqPZHtu`
 
-Frozen review snapshot:
+Original frozen review snapshot:
 `d41b3477c29ea610d00675cba9d9229ed997af2c`
 
 The contract has passed host tests, source-policy checks, and the tracked
@@ -17,9 +17,32 @@ real-validator suite.
 Independent review is invited. This repository is not claiming a formal
 third-party audit.
 
-A smaller binary candidate is currently undergoing final review. Any candidate
-intended for deployment will be published with its exact diff and hashes before
-deployment.
+## Optimized production candidate
+
+The original reviewed snapshot remains preserved in this repository's history.
+The current update changes only build and dependency configuration; contract
+logic, instruction ABI, IDL, program ID, economics, randomness behavior,
+ownership rules, treasury rules, claim rules, and timing are unchanged.
+
+- Core source SHA256: `E5D443D0EFA8A5F5D482542400B92707D7855DC5F780FF8347A34A001B4472D0`
+- SBF SHA256: `0E3136613F0385CC97733D384E86DA2AB542FDA2560B30766CDAF44045A82FB4`
+- SBF size: `317176` bytes
+- IDL SHA256: `0F7CCC4D4F0B9B872E9F4CCA7F7488E01A27AF52CBD633E4D6F335B9352ECCB4`
+- Host tests: `19/19 PASS`
+- Source-policy verification: `PASS`
+- Complete tracked real-validator gauntlet: `REAL VALIDATOR FULL SUITE PASSED`
+
+See `OPTIMIZED-PRODUCTION-CANDIDATE.md` for the exact configuration diff,
+provenance, hashes, launch sequencing, and explicit non-actions. This remains a
+public review snapshot, not a claim of a formal third-party audit.
+
+### Switchboard infrastructure disclosure
+
+The strict literal `"every lamport exits" invariant is unproven` only for the
+tiny unavoidable rent held by the external Switchboard lookup table. That LUT
+rent is an accepted infrastructure cost, not a material JOSH-controlled SOL
+custody blocker. The validator suite proved finite release paths for all
+material prize-vault SOL and terminal vault rent.
 
 ## Frozen v1 policy
 
