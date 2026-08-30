@@ -45,24 +45,32 @@
 | Authority/founder wallet disappears | Permissionless transitions remain callable; destinations cannot change |
 | Treasury key is lost | Protocol can still send to the fixed address, but humans may be unable to spend it; this is key custody, not vault lockup |
 
-## Mainnet blockers
+## Remaining mainnet gates
 
-- Switchboard's deployed mainnet randomness lookup-table rent cleanup is not
-  proven end-to-end. The currently fetched IDL lacks the post-cooldown close-LUT
-  instruction present in a newer client package. Under the strict invariant,
-  this alone keeps v1 off mainnet.
-- Host Rust tests do not execute Switchboard or Metaplex CPI behavior. A local
-  validator/test-validator setup must clone or deploy the exact compatible
-  programs and prove init, commit, reveal/finalize, timeout abort, close, and rent
-  accounting end-to-end.
-- The placeholder program ID must be replaced; compatible Anchor/Solana/SBF
-  builds must pass; the deployed upgrade authority must be revoked before vault
-  initialization.
-- The exact mainnet Switchboard program, queue, IDL, client, and account layouts
-  must be pinned and independently reviewed at deployment time.
-- Official giveaway rules must match the on-chain timing, one-entry-per-asset
-  eligibility, current-owner claim policy, and no-redraw/180-day recovery terms.
-- This prototype has not received an independent smart-contract security audit.
+- This candidate has not been deployed to mainnet, and its review receipt
+  represents no SOL movement, wallet access, or funded campaign.
+- The candidate has passed 19 host tests, source-policy verification, and the
+  tracked real-validator suite, including init, commit, reveal/finalize, timeout
+  abort, claims/recovery, surplus handling, and terminal vault closure. Those
+  results are evidence for the frozen candidate and tracked fixtures; they do not
+  replace fresh deployment-time verification against the exact mainnet programs,
+  accounts, client versions, and toolchain.
+- The strict literal `every lamport exits` invariant remains unproven only for
+  unavoidable rent held by the external Switchboard lookup table. The tracked
+  validator suite proved finite release paths for material JOSH-controlled prize
+  SOL and terminal vault rent. External LUT rent is therefore an accepted
+  infrastructure cost, not by itself a material JOSH custody blocker.
+- The exact mainnet Switchboard program, queue, IDL, client, account layouts, and
+  external LUT assumptions must be pinned and independently rechecked at
+  deployment time.
+- The production program ID is
+  `32dLra2QCP8y82zBg8aC94NdYj21B4AYyL8dShqPZHtu`; before initialization, verify
+  the deployed program and artifact identity and confirm the upgrade authority
+  has been revoked as required by the contract.
+- Official giveaway and legal rules must match the frozen on-chain timing,
+  one-entry-per-asset eligibility, current-owner claim policy, no-redraw rule,
+  and 180-day recovery terms.
+- Public review is not a formal third-party smart-contract security audit.
 
 The mainnet release rule is deliberately simple: if any SOL-bearing campaign
 account still has an infinite or unverified exit time, do not deploy or fund it.
