@@ -1,5 +1,7 @@
 # JOSH Prize Vault v1
 
+Start with [STATUS.md](STATUS.md) to distinguish the current candidate from historical artifacts.
+
 ## Public review status
 
 This repository is a public review snapshot of JOSH Prize Vault v1.
